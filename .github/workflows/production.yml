@@ -71,10 +71,12 @@ jobs:
           ZENDESK_EMAIL:           ${{ secrets.ZENDESK_EMAIL }}
           ZENDESK_API_TOKEN:       ${{ secrets.ZENDESK_API_TOKEN }}
           SHOPIFY_ACCESS_TOKEN:    ${{ secrets.SHOPIFY_ACCESS_TOKEN }}
+          LARK_APP_ID:             ${{ secrets.LARK_APP_ID }}
+          LARK_APP_SECRET:         ${{ secrets.LARK_APP_SECRET }}
           SWEEP_SINCE:             ${{ steps.sweep-time.outputs.since }}
         run: |
           claude -p "quét ticket, chỉ xử lý ticket tạo hoặc update từ ${SWEEP_SINCE}" \
             --mcp-config mcp.json \
-            --allowedTools "Bash,mcp__zendesk__get_ticket,mcp__zendesk__search,mcp__zendesk__list_tickets,mcp__zendesk__list_views,mcp__zendesk__add_ticket_comment,mcp__zendesk__update_ticket,mcp__shopify__get-orders,mcp__shopify__get-customers,mcp__shopify__get-customer-orders,mcp__shopify__get-order-by-id,mcp__shopify__get-products,mcp__shopify__get-product-by-id" \
+            --allowedTools "Bash,mcp__zendesk__get_ticket,mcp__zendesk__search,mcp__zendesk__list_tickets,mcp__zendesk__list_views,mcp__zendesk__add_ticket_comment,mcp__zendesk__update_ticket,mcp__shopify__get-orders,mcp__shopify__get-customers,mcp__shopify__get-customer-orders,mcp__shopify__get-order-by-id,mcp__shopify__get-products,mcp__shopify__get-product-by-id,mcp__lark__bitable_v1_appTable_list,mcp__lark__bitable_v1_appTableField_list,mcp__lark__bitable_v1_appTableRecord_search,mcp__lark__bitable_v1_appTableRecord_create,mcp__lark__bitable_v1_appTableRecord_update" \
             --output-format text \
             --permission-mode dontAsk

@@ -34,6 +34,8 @@ Repo → **Settings → Secrets and variables → Actions**
 | `ZENDESK_EMAIL` | `seven92167@gmail.com` |
 | `ZENDESK_API_TOKEN` | API token Zendesk |
 | `SHOPIFY_ACCESS_TOKEN` | Access token store Flagwix (`shpat_...`) |
+| `LARK_APP_ID` | App ID custom app Lark (`cli_...`) — dùng cho Lark Base |
+| `LARK_APP_SECRET` | App Secret của custom app đó |
 
 ---
 
@@ -73,5 +75,7 @@ Dùng khi muốn sweep ngay mà không chờ trigger.
 | `401` / `403` Zendesk | Kiểm tra `ZENDESK_EMAIL` + `ZENDESK_API_TOKEN` + subdomain |
 | `401` GitHub trong Zendesk webhook log | OAuth token hết hạn → chạy lại `claude setup-token`, cập nhật secret `CLAUDE_CODE_OAUTH_TOKEN` |
 | `401` Shopify | Kiểm tra `SHOPIFY_ACCESS_TOKEN` |
+| Lark Base trả `99991663` / permission denied | App chưa đủ scope (`bitable:app`) hoặc bảng Base chưa share cho app — vào Base → Share → thêm app làm collaborator |
+| Lark Base trả `99991bis` / invalid app_secret | Sai `LARK_APP_SECRET`, hoặc secret đã bị reset trên Developer Console |
 | Workflow treo không có output | `--permission-mode dontAsk` đã có trong workflow — kiểm tra log bước install Claude Code |
 | Draft chất lượng kém | Chạy dry-run test với ticket cụ thể → xem log → điều chỉnh skill trong `.claude/skills/cs-ticket-handler/` |

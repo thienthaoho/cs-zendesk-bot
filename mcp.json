@@ -19,6 +19,17 @@
         "MYSHOPIFY_DOMAIN": "flagwix.myshopify.com",
         "SHOPIFY_API_VERSION": "2026-01"
       }
+    },
+    "lark": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@larksuiteoapi/lark-mcp", "mcp"],
+      "env": {
+        "APP_ID": "${LARK_APP_ID}",
+        "APP_SECRET": "${LARK_APP_SECRET}",
+        "LARK_DOMAIN": "https://open.larksuite.com",
+        "LARK_TOOLS": "preset.base.default"
+      }
     }
   }
 }
